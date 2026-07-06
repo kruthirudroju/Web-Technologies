@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Loan EMI Calculator</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color:   #f2f2f2;
+}
+.container{
+    width: 400px;
+    margin: 50px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px gray;
+}
+h2,h3{
+    text-align: center;
+    color: darkblue;
+}
+label{
+    font-weight: bold;
+}
+input{
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+input[type="submit"]{
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+input[type="submit"]:hover{
+    background: darkgreen;
+}
+#result{
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: #eef;
+    border-radius: 5px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Employee Loan EMI Calculator</h2>
+<form onsubmit="calculateEMI(); return false;">
+
+<label>Employee Name:</label><br>
+<input type="text" id="name" required><br>
+
+<label>Occupation:</label><br>
+<input type="text" id="occupation" required><br>
+
+<label>Loan Amount:</label><br>
+<input type="number" id="loanAmount" required><br>
+
+<label>Rate of Interest (% per annum):</label><br>
+<input type="number" id="interestRate" step="0.01" required><br>
+
+<label>Tenure (Years):</label><br>
+<input type="number" id="tenure" required><br>
+
+<input type="submit" value="Calculate EMI">
+</form>
+<h3>Result</h3>
+<div id="result"></div>
+</div>
+<script>
+function calculateEMI() {
+let name = document.getElementById("name").value;
+let occupation = document.getElementById("occupation").value;
+let principal = parseFloat(document.getElementById("loanAmount").value);
+let annualRate = parseFloat(document.getElementById("interestRate").value);
+let years = parseInt(document.getElementById("tenure").value);
+
+let monthlyRate = annualRate / 12 / 100;
+let months = years * 12;
+
+let emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+          (Math.pow(1 + monthlyRate, months) - 1);
+
+document.getElementById("result").innerHTML =
+"<b>Employee Name:</b> " + name + "<br>" +
+"<b>Occupation:</b> " + occupation + "<br>" +
+"<b>Loan Amount:</b> ₹" + principal + "<br>" +
+"<b>Monthly EMI:</b> ₹" + emi.toFixed(2);
+}
+</script>
+
+</body>
+</html>
