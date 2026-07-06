@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Registration Form</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 30px;
+        }
+        h2{
+            color: darkblue;
+        }
+        input{
+            padding: 6px;
+            width: 250px;
+            margin: 5px 0;
+        }
+        input[type="submit"]{
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #msg{
+            margin-top: 15px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+<h2>Job Registration Form</h2>
+<form onsubmit="return validateForm()">
+    Name:<br>
+    <input type="text" id="name"><br><br>
+
+    Email:<br>
+    <input type="text" id="email"><br><br>
+
+    Contact Number:<br>
+    <input type="text" id="contact"><br><br>
+
+    <input type="submit" value="Register">
+
+</form>
+<p id="msg"></p>
+<script>
+function validateForm()
+{
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var contact = document.getElementById("contact").value;
+
+    var namePattern = /^[A-Za-z ]+$/;
+    var emailPattern = /^[a-zA-Z0-9._]+@[a-z]+\.[a-z]{2,3}$/;
+    var contactPattern = /^[0-9]{10}$/;
+    if(!namePattern.test(name))
+    {
+        document.getElementById("msg").innerHTML = "Invalid Name";
+        return false;
+    }
+    if(!emailPattern.test(email))
+    {
+        document.getElementById("msg").innerHTML = "Invalid Email";
+        return false;
+    }
+    if(!contactPattern.test(contact))
+    {
+        document.getElementById("msg").innerHTML = "Invalid Contact Number";
+        return false;
+    }
+    document.getElementById("msg").innerHTML = "Registered Successfully";
+    return false;
+}
+</script>
+</body>
+</html>
